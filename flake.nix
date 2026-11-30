@@ -25,7 +25,7 @@
               pkgs.jdk21
             ];
             JAVA_HOME = pkgs.jdk21.home;
-            shellHook = pkgs.lib.optionalString pkgs.stdenv.isDarwin ''
+            shellHook = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
               unset DEVELOPER_DIR SDKROOT
             '';
           };
