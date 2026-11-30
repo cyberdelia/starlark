@@ -1,0 +1,46 @@
+module(name = "starlark")
+
+bazel_dep(name = "bazel", version = "9.3.2")
+bazel_dep(name = "rules_java", version = "9.1.0")
+bazel_dep(name = "rules_jvm_external", version = "6.7")
+
+# The source archive declares its module version as 9.3.2.
+archive_override(
+    module_name = "bazel",
+    urls = ["https://github.com/bazelbuild/bazel/archive/9.3.3.zip"],
+    integrity = "sha256-3FR+R283v/N1tPNAu/j293mwUi4kYW0wz1n3ah4PaKw=",
+    strip_prefix = "bazel-9.3.3",
+)
+
+archive_override(
+    module_name = "remoteapis",
+    urls = ["https://github.com/bazelbuild/bazel/archive/9.3.3.zip"],
+    integrity = "sha256-3FR+R283v/N1tPNAu/j293mwUi4kYW0wz1n3ah4PaKw=",
+    strip_prefix = "bazel-9.3.3/third_party/remoteapis",
+)
+
+# Bazel's third_party BUILD expects raw jar file targets in @maven.
+# This is the relevant part of Bazel's rules_jvm_external patch.
+single_version_override(
+    module_name = "rules_jvm_external",
+    version = "6.7",
+    patches = ["//:rules_jvm_external.patch"],
+    patch_strip = 1,
+)
+
+# Match the dependency versions used by the Bazel source tree.
+single_version_override(
+    module_name = "protobuf",
+    version = "33.4",
+)
+
+single_version_override(
+    module_name = "googleapis",
+    version = "0.0.0-20250604-de157ca3",
+)
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    lock_file = "@bazel//:maven_install.json",
+)
+use_repo(maven, "maven")

@@ -5,6 +5,15 @@ from [Bazel](https://github.com/bazelbuild/bazel). There is
 no [API stability guarantee](https://github.com/bazelbuild/bazel/issues/2367#issuecomment-778694264), so do exercise
 caution if you decide to use this library.
 
+## Development
+
+Run `nix develop` to enter a shell with Bazelisk and JDK 21, then run:
+
+```sh
+bazel build //:starlark
+bazel test //:starlark_test
+```
+
 ## Installation
 
 This library is published to Github Packages, you can add it in your project fairly easily.
@@ -23,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.lapanthere:starlark:5.3.2")
+    implementation("com.lapanthere:starlark:9.3.3")
 }
 ```
 
@@ -39,7 +48,7 @@ for further details.
      <dependency>
          <groupId>com.lapanthere</groupId>
          <artifactId>starlark</artifactId>
-         <version>5.3.2</version>
+         <version>9.3.3</version>
      </dependency>
  </dependencies>
  ```
@@ -57,7 +66,7 @@ To embed and use the interpreter in your program:
 ```java
 StarlarkSemantics semantics = StarlarkSemantics.DEFAULT;
 try (Mutability mu = Mutability.create("scope")) {
-    StarlarkThread thread = new StarlarkThread(mu, semantics);
+    StarlarkThread thread = StarlarkThread.createTransient(mu, semantics);
     Module module = Module.withPredeclared(semantics, new HashMap<>());
     Program program = Program.compileExpr(Expression.parse(ParserInput.fromLines("print('hello')")), module, FileOptions.DEFAULT);
     Starlark.execFileProgram(program, module, thread);
@@ -69,7 +78,7 @@ try (Mutability mu = Mutability.create("scope")) {
 ```kotlin
 Mutability.create("scope").use { mu ->
     val semantics = StarlarkSemantics.DEFAULT
-    val thread = StarlarkThread(mu, semantics)
+    val thread = StarlarkThread.createTransient(mu, semantics)
     val module = Module.withPredeclared(semantics, emptyMap())
     val program =
         Program.compileExpr(Expression.parse(ParserInput.fromLines("""print("hello")""")), module, FileOptions.DEFAULT)

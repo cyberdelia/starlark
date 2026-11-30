@@ -1,0 +1,12 @@
+diff --git a/private/dependency_tree_parser.bzl b/private/dependency_tree_parser.bzl
+--- a/private/dependency_tree_parser.bzl
++++ b/private/dependency_tree_parser.bzl
+@@ -344,6 +344,8 @@
+     versioned_target_alias_label = escape(strip_packaging_and_classifier(artifact["coordinates"]))
+     to_return.append("alias(\n\tname = \"%s\",\n\tactual = \"%s\",\n%s)" %
+                      (versioned_target_alias_label, target_label, alias_visibility))
++    to_return.append("filegroup(\n\tname = \"%s\",\n\tsrcs = [\"%s\"],\n%s)" %
++                     (target_label + "_file", artifact_path, alias_visibility))
+ 
+     for annotation_processor in artifact.get("annotation_processors", []):
+         to_return.append(
