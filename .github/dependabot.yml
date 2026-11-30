@@ -8,6 +8,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Pinned to match Bazel's Maven lockfile
+      - dependency-name: rules_jvm_external
   - package-ecosystem: nix
     directory: /
     schedule:
