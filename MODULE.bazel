@@ -1,7 +1,7 @@
 module(name = "starlark")
 
 bazel_dep(name = "bazel", version = "9.3.2")
-bazel_dep(name = "rules_java", version = "9.1.0")
+bazel_dep(name = "rules_java", version = "9.9.0")
 bazel_dep(name = "rules_jvm_external", version = "6.7")
 
 # The source archive declares its module version as 9.3.2.
