@@ -4,6 +4,7 @@ load("@rules_java//java:defs.bzl", "java_test")
 java_export(
   name = "starlark",
   maven_coordinates = "com.lapanthere:starlark:9.3.3",
+  pom_template = "pom-template.xml",
   excluded_workspaces = {},
   exports = [
     "@bazel//src/main/java/net/starlark/java/annot",
