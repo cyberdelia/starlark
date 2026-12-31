@@ -23,3 +23,9 @@ jobs:
         run: bazel build //:starlark
       - name: Run tests
         run: bazel test //:starlark_test --test_output=errors
+      - name: Test publishing locally
+        env:
+          MAVEN_REPO: file://${{ runner.temp }}/starlark-maven-repo
+        run: |
+          mkdir -p "$RUNNER_TEMP/starlark-maven-repo"
+          bazel run --stamp //:starlark.publish
