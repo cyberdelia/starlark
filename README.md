@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.lapanthere:starlark:9.3.3")
+    implementation("com.lapanthere:starlark:9.4.0")
 }
 ```
 
@@ -48,7 +48,7 @@ for further details.
      <dependency>
          <groupId>com.lapanthere</groupId>
          <artifactId>starlark</artifactId>
-         <version>9.3.3</version>
+         <version>9.4.0</version>
      </dependency>
  </dependencies>
  ```

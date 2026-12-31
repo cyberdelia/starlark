@@ -3,7 +3,7 @@ load("@rules_java//java:defs.bzl", "java_test")
 
 java_export(
   name = "starlark",
-  maven_coordinates = "com.lapanthere:starlark:9.3.3",
+  maven_coordinates = "com.lapanthere:starlark:9.4.0",
   pom_template = "pom-template.xml",
   excluded_workspaces = {},
   exports = [
